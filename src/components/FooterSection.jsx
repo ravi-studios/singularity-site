@@ -15,6 +15,12 @@ const footerLinks = {
     { name: 'Segurança', href: '#seguranca' },
     { name: 'Instalar extensão', href: '#instalar', badge: 'v1.0' },
   ],
+  Suporte: [
+    { name: 'Central de Suporte', route: '/suporte' },
+    { name: 'Dúvidas Frequentes', route: '/suporte', hash: '#faq' },
+    { name: 'Reportar um Problema', route: '/suporte', hash: '#contato' },
+    { name: 'suporte@singularity.app', external: 'mailto:suporte@singularity.app' },
+  ],
   Legal: [
     { name: 'Política de Privacidade', route: '/privacidade' },
     { name: 'Segurança & Dados', href: '#seguranca' },
@@ -23,9 +29,10 @@ const footerLinks = {
 
 export function FooterSection({ onNavigate, currentPage }) {
   const handleLink = (e, link) => {
+    if (link.external) return
     if (link.route) {
       e.preventDefault()
-      onNavigate(link.route)
+      onNavigate(link.route, link.hash || '')
       return
     }
     if (link.href && currentPage !== '/') {
@@ -42,7 +49,7 @@ export function FooterSection({ onNavigate, currentPage }) {
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
         <div className="py-16 lg:py-24">
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-12 lg:gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-6 gap-12 lg:gap-8">
             {/* Brand */}
             <div className="col-span-2">
               <button
@@ -90,7 +97,7 @@ export function FooterSection({ onNavigate, currentPage }) {
                   {links.map((link) => (
                     <li key={link.name}>
                       <a
-                        href={link.href || link.route || '#'}
+                        href={link.external || link.href || `${link.route || ''}${link.hash || ''}` || '#'}
                         onClick={(e) => handleLink(e, link)}
                         className="text-sm text-muted-foreground hover:text-accent transition-colors inline-flex items-center gap-2"
                       >

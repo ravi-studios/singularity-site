@@ -13,15 +13,20 @@ import { PricingSection } from './components/PricingSection'
 import { CtaSection } from './components/CtaSection'
 import { FooterSection } from './components/FooterSection'
 import { PrivacyPage } from './components/PrivacyPage'
+import { SupportPage } from './components/SupportPage'
+
+function resolvePage(pathname) {
+  if (pathname.startsWith('/privacidade')) return '/privacidade'
+  if (pathname.startsWith('/suporte')) return '/suporte'
+  return '/'
+}
 
 export default function App() {
-  const [page, setPage] = useState(() =>
-    window.location.pathname.startsWith('/privacidade') ? '/privacidade' : '/',
-  )
+  const [page, setPage] = useState(() => resolvePage(window.location.pathname))
 
   useEffect(() => {
     const onPop = () => {
-      setPage(window.location.pathname.startsWith('/privacidade') ? '/privacidade' : '/')
+      setPage(resolvePage(window.location.pathname))
     }
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
@@ -45,6 +50,8 @@ export default function App() {
 
       {page === '/privacidade' ? (
         <PrivacyPage onBack={() => navigate('/')} />
+      ) : page === '/suporte' ? (
+        <SupportPage onBack={() => navigate('/')} />
       ) : (
         <main>
           <HeroSection />
